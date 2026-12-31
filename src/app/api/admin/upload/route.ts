@@ -40,16 +40,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Không có quyền quản trị" }, { status: 403 });
   }
 
-  if (process.env.VERCEL === "1" || process.env.NETLIFY === "true") {
-    return NextResponse.json(
-      {
-        error:
-          "Môi trường serverless (Netlify/Vercel) không hỗ trợ lưu file ảnh trực tiếp trên ổ đĩa tạm. Vui lòng dán link ảnh (Cloudinary/Supabase Storage/Imgur) hoặc chọn bộ ảnh Studio có sẵn.",
-      },
-      { status: 400 }
-    );
-  }
-
   try {
     const formData = await request.formData();
     const file = formData.get("file");

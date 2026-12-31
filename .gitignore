@@ -1,6 +1,5 @@
 node_modules/
 .next/
-.netlify/
 out/
 prisma/dev.db
 prisma/dev.db-journal
