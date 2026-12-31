@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #faf9f6;
+    color: #18181b;
+  }
+
+  body {
+    background-color: #faf9f6;
+    color: #18181b;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .gallery-card {
+    @apply bg-surface border border-line rounded-2xl shadow-gallery transition-all duration-200;
+  }
+
+  .gallery-card-hover {
+    @apply hover:shadow-gallery-hover hover:-translate-y-0.5 hover:border-zinc-300;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-crimson-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-crimson-700 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ink {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-zinc-800 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition-all hover:border-zinc-400 hover:bg-zinc-50 active:scale-[0.99] disabled:opacity-50;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-subtle outline-none transition focus:border-ink focus:ring-2 focus:ring-ink/10;
+  }
+}
